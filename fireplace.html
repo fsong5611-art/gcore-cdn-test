@@ -404,7 +404,7 @@ function drawWindow(){
   ctx.fillStyle='#1c1410'; ctx.fill();
   ctx.shadowColor='transparent';
 
-  const inset=Math.max(7,v.w*0.045);
+  const inset=Math.min(arch,Math.max(7,v.w*0.045));
   const ix=v.x+inset, iy=v.y+inset, iw=v.w-inset*2, ih=v.h-inset*1.4, ia=iw/2;
   ctx.beginPath();
   ctx.moveTo(ix,iy+ih); ctx.lineTo(ix,iy+ia);
@@ -524,6 +524,7 @@ function drawFireplaceBack(){
   /* stones, clipped to the breast */
   ctx.save(); breastPath(0); ctx.clip();
   for(const st of stones){
+    if(st.w<=0 || st.h<=0) continue;
     const warm=st.warm, tone=st.tone;
     const r=36+tone*30+warm*16, g2=33+tone*23+warm*5, b=38+tone*20-warm*6;
     rr(st.x,st.y,st.w,st.h,7);
@@ -636,11 +637,12 @@ function drawMantel(){
   const bx=L.cx-mw*0.27, bw=L.fpW*0.11;
   const bookCols=['#5d2f28','#2e4038','#54431f'];
   bookCols.forEach((col,i)=>{
-    const bh=L.fpH*0.020, by=my-bh*(i+1);
-    rr(bx+(i%2)*3,by,bw-i*5,bh,2);
+    const width=bw-i*5, bh=L.fpH*0.020, by=my-bh*(i+1);
+    if(width<=0) return;
+    rr(bx+(i%2)*3,by,width,bh,2);
     ctx.fillStyle=col;ctx.fill();
     ctx.fillStyle='rgba(240,225,195,0.75)';
-    ctx.fillRect(bx+(i%2)*3+3,by+2,bw-i*5-6,Math.max(1,bh-5));
+    ctx.fillRect(bx+(i%2)*3+3,by+2,width-6,Math.max(1,bh-5));
   });
 }
 
