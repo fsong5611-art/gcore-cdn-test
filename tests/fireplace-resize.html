@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fireplace resize test</title>
+<!-- Serve the repository over HTTP and open this page in a foreground tab. -->
+<p id="result">Running…</p>
+<iframe src="../fireplace.html" width="640" height="360"></iframe>
+<script>
+const result=document.getElementById('result');
+const pane=document.querySelector('iframe');
+const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+
+async function test(){
+  let error;
+  pane.contentWindow.addEventListener('error',e=>{ error=e.message; });
+  const canvas=pane.contentDocument.getElementById('scene');
+  const ctx=canvas.getContext('2d');
+  const dpr=Math.min(2,devicePixelRatio||1);
+  for(const [w,h] of [[180,100],[100,160],[100,50],[25,300],[60,40],[0,0],[640,360]]){
+    pane.width=w; pane.height=h;
+    // Wait on the parent: the fireplace may have stopped requesting frames.
+    for(let i=0;i<4;i++) await tick();
+    if(error) throw new Error(`${w}x${h}: ${error}`);
+    if(canvas.width!==Math.floor(w*dpr) || canvas.height!==Math.floor(h*dpr))
+      throw new Error(`Canvas did not resize at ${w}x${h}`);
+    if(!w || !h) continue;
+    // A running loop paints over a cleared pixel, including after restoration.
+    ctx.save(); ctx.resetTransform(); ctx.clearRect(0,0,1,1); ctx.restore();
+    await tick(); await tick();
+    if(error) throw new Error(`${w}x${h}: ${error}`);
+    if(!ctx.getImageData(0,0,1,1).data[3]) throw new Error(`No repaint at ${w}x${h}`);
+  }
+}
+window.addEventListener('load',()=>test().then(
+  ()=>{ result.textContent='PASS'; },
+  e=>{ result.textContent='FAIL: '+e.message; }
+));
+</script>
