@@ -9,125 +9,107 @@
 <meta property="og:description" content="Solve intelligence. Use it to solve everything else. An independent research lab at the boundary of mind and machine.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://my-site-s12o0ogd.gcorecdn.com/gcore-cdn-test/christos.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23f4f4f2' stroke-width='5'/%3E%3Cg stroke='%23f4f4f2' stroke-width='5' stroke-linecap='round'%3E%3Cline x1='22' y1='26' x2='22' y2='38'/%3E%3Cline x1='32' y1='20' x2='32' y2='44'/%3E%3Cline x1='42' y1='26' x2='42' y2='38'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cg stroke='%23ffffff' stroke-width='5' stroke-linecap='round'%3E%3Cline x1='22' y1='26' x2='22' y2='38'/%3E%3Cline x1='32' y1='20' x2='32' y2='44'/%3E%3Cline x1='42' y1='26' x2='42' y2='38'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* SpaceX-inspired tokens (awesome-design-md): pure black canvas, full-bleed photographic hero,
+   uppercase condensed display, ghost pill buttons, micro-cap eyebrows, austere chrome. */
 :root{
-  --black:#0a0a0a; --ink:#111111; --ivory:#f4f4f2; --paper:#ededeb;
-  --accent:#f4f4f2; --grey:#9a9a98; --line:rgba(244,244,242,.16);
-  --serif:Georgia,'Times New Roman',Times,serif;
-  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --black:#000000; --night-soft:#0a0a0a; --white:#ffffff; --mute:#f0f0fa;
+  --hairline:#3a3a3f; --ink-mute:#5a5a5f;
+  --display:'Barlow Condensed','Arial Narrow',Arial,Verdana,sans-serif;
+  --sans:Inter,Arial,Verdana,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--ivory);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--accent);color:#000}
+body{background:var(--black);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:#fff;color:#000}
 a{color:inherit;text-decoration:none}
 img{display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 34px;
+  border:1.5px solid #fff;border-radius:9999px;font-family:var(--display);font-size:16px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;transition:background .3s,color .3s}
+.ghost:hover{background:#fff;color:#000}
 
-/* ---------- header ---------- */
+/* header */
 header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
-  padding:22px clamp(20px,4vw,56px);mix-blend-mode:difference;color:#fff}
-.mark{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.34em;font-size:13px}
+  padding:20px clamp(20px,4vw,56px);background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0))}
+.mark{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.34em}
 .mark svg{width:26px;height:26px}
-nav{display:flex;gap:clamp(18px,3.4vw,44px);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
-nav a{opacity:.75;transition:opacity .3s} nav a:hover{opacity:1}
-@media(max-width:640px){nav a:nth-child(1),nav a:nth-child(2){display:none} nav{gap:20px}}
+nav{display:flex;gap:clamp(18px,3.4vw,44px);font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+nav a{opacity:.82;transition:opacity .3s} nav a:hover{opacity:1}
+@media(max-width:640px){nav a:nth-child(1),nav a:nth-child(2){display:none}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.hero-img{position:absolute;inset:0 0 0 auto;width:min(72vw,980px);height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 74%;
-  filter:contrast(1.05) brightness(.92);animation:heroZoom 14s ease-out backwards}
-@keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1.0)}}
+/* hero — full-bleed photograph */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 68%;animation:heroZoom 16s ease-out backwards}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero-img::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,var(--black) 0%,rgba(10,10,10,.86) 24%,rgba(10,10,10,.35) 52%,rgba(10,10,10,0) 72%),
-  linear-gradient(0deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,0) 34%),
-  linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 22%)}
-.hero-grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
-  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px}
-.hero-copy{position:relative;z-index:2;padding:0 clamp(20px,4vw,56px);margin-bottom:clamp(28px,5vh,54px)}
-.eyebrow{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
-.eyebrow::before{content:"";width:52px;height:1px;background:var(--accent)}
-h1{font-size:clamp(58px,11.5vw,168px);line-height:.94;font-weight:800;letter-spacing:-.015em;text-transform:uppercase}
-h1 .thin{display:block;font-family:var(--serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;color:var(--ivory)}
-h1 .ring{display:inline-block;width:.72em;height:.72em;vertical-align:-.06em;margin:0 .015em}
-.vision-line{margin-top:34px;font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.4vw,44px);line-height:1.18;max-width:15em}
-.vision-line em{color:var(--accent);font-style:italic}
-.hero-sub{margin-top:20px;max-width:34em;color:#cfcfcd;font-size:clamp(15px,1.35vw,18px);line-height:1.65;font-weight:300}
-.hero-meta{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  padding:20px clamp(20px,4vw,56px);border-top:1px solid var(--line);
-  font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey)}
-.scroll-cue{display:flex;align-items:center;gap:10px;color:var(--ivory)}
-.scroll-cue i{display:block;width:1px;height:26px;background:var(--accent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
-@media(max-width:760px){
-  .hero-img{width:100%;-webkit-mask-image:none;mask-image:none}
-  .hero-img img{object-position:50% 30%}
-  .hero-img::after{background:linear-gradient(0deg,rgba(10,10,10,.96) 6%,rgba(10,10,10,.55) 42%,rgba(10,10,10,.05) 68%),linear-gradient(180deg,rgba(10,10,10,.6),transparent 26%)}
-  h1{font-size:17.5vw}
-  .hero-meta span:nth-child(2){display:none}
-}
+  linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.55) 34%,rgba(0,0,0,.08) 62%,rgba(0,0,0,.35) 100%)}
+.hero-copy{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:clamp(40px,7vh,72px)}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(44px,8.4vw,116px);line-height:.94;letter-spacing:.01em;margin:20px 0 0;max-width:12em}
+.hero h1 .dim{color:rgba(240,240,250,.62)}
+.hero-sub{margin-top:26px;max-width:36em;color:var(--mute);font-size:clamp(15px,1.4vw,18px);line-height:1.65}
+.hero .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:18px 0 0;margin-top:clamp(36px,6vh,60px);border-top:1px solid rgba(255,255,255,.28);
+  font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:640px){.hero-img img{object-position:50% 38%}.hero-meta span:nth-child(2){display:none}
+  .hero h1{font-size:12vw;letter-spacing:0}.contact .huge{font-size:15.5vw}
+  .eyebrow{font-size:11px;letter-spacing:.22em}}
 
-/* ---------- sections ---------- */
-section{padding:clamp(110px,18vh,220px) clamp(20px,4vw,56px)}
-.sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:clamp(48px,7vh,84px)}
-.sec-head .no{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:20px}
-.sec-head h2{font-size:11px;letter-spacing:.44em;text-transform:uppercase;font-weight:600}
-.sec-head::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
-.rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+/* sections */
+section{padding:clamp(96px,16vh,180px) 0}
+.sec-head{margin-bottom:clamp(44px,7vh,76px)}
+.sec-head h2{font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(42px,6vw,72px);line-height:1;letter-spacing:.02em;margin-top:18px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
 
-/* manifesto */
-.manifesto{background:var(--paper);color:#111111}
-.manifesto .sec-head .no{color:#000}
-.manifesto .sec-head::after{background:rgba(17,17,17,.18)}
-.big-statement{font-family:var(--serif);font-size:clamp(34px,5.6vw,84px);line-height:1.14;font-weight:400;max-width:16em}
-.big-statement em{color:#000}
-.big-statement .dim{color:#8a8a88}
-.mani-grid{margin-top:clamp(56px,8vh,96px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(36px,6vw,110px)}
-.mani-grid p{font-size:clamp(16px,1.5vw,20px);line-height:1.75;font-weight:300;color:#333333;max-width:36em}
-.mani-grid p+p{margin-top:1.2em}
-.mani-grid strong{font-weight:600;color:#111111}
-.cred{border-top:1px solid rgba(17,17,17,.2)}
-.cred div{display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid rgba(17,17,17,.2);
-  font-size:12px;letter-spacing:.22em;text-transform:uppercase}
-.cred span:first-child{color:#8a8a88}
-.cred span:last-child{text-align:right;font-weight:600}
-@media(max-width:820px){.mani-grid{grid-template-columns:1fr}}
+/* vision */
+.statement{font-family:var(--display);font-weight:600;text-transform:uppercase;
+  font-size:clamp(36px,5.4vw,68px);line-height:1.04;letter-spacing:.02em;max-width:17em}
+.statement .dim{color:rgba(240,240,250,.55)}
+.vision-grid{margin-top:clamp(52px,8vh,88px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(36px,6vw,110px)}
+.vision-grid p{color:#d8d8e2;line-height:1.75;font-size:clamp(16px,1.5vw,19px);max-width:36em}
+.vision-grid p+p{margin-top:1.2em}
+.vision-grid strong{color:#fff;font-weight:500}
+.cred{border-top:1px solid var(--hairline)}
+.cred div{display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--hairline);
+  font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.cred span:first-child{color:#9a9aa4}
+.cred span:last-child{text-align:right}
+@media(max-width:820px){.vision-grid{grid-template-columns:1fr}}
 
-
-/* research */
-.research .lede{font-family:var(--serif);font-size:clamp(28px,4vw,54px);line-height:1.2;max-width:18em;margin-bottom:clamp(50px,7vh,84px)}
-.research .lede em{color:var(--accent)}
-.field{display:grid;grid-template-columns:70px 1fr 1fr;gap:clamp(20px,4vw,64px);align-items:baseline;
-  padding:clamp(30px,4.5vh,48px) 0;border-top:1px solid var(--line)}
-.field:last-child{border-bottom:1px solid var(--line)}
-.field .no{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:19px}
-.field h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.8vw,54px);line-height:1.08}
-.field .status{margin-top:16px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent)}
-.field p{color:#b8b8b6;line-height:1.72;font-weight:300;font-size:15.5px;max-width:34em}
-@media(max-width:820px){.field{grid-template-columns:44px 1fr}.field>div{grid-column:2}}
-
-.go{display:inline-flex;gap:12px;align-items:center;margin-top:28px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--ivory)}
-.go::after{content:"";width:44px;height:1px;background:var(--accent);transition:width .4s}
-.go:hover::after{width:72px}
+/* research — hairline rows, no cards */
+.field{display:grid;grid-template-columns:76px 1fr 1fr;gap:clamp(20px,4vw,64px);align-items:start;
+  padding:clamp(32px,5vh,52px) 0;border-top:1px solid var(--hairline)}
+.field:last-child{border-bottom:1px solid var(--hairline)}
+.field .no{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.14em;color:#9a9aa4;padding-top:8px}
+.field h3{font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:.02em}
+.field .status{margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.field p{color:#c9c9d4;line-height:1.72;font-size:16px;max-width:34em}
+@media(max-width:820px){.field{grid-template-columns:48px 1fr}.field>div{grid-column:2}}
 
 /* contact */
-.contact{padding-bottom:0;overflow:hidden}
-.contact .huge{font-size:clamp(52px,10.5vw,158px);line-height:.96;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
-.contact .huge .outline{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(244,244,242,.65)}
-.press{margin-top:clamp(48px,7vh,80px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,100px);max-width:1200px}
-.press p{color:#b8b8b6;line-height:1.75;font-weight:300;font-size:16.5px;max-width:30em}
-.press .label{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-.mail{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.2vw,42px);border-bottom:1px solid var(--accent);padding-bottom:6px;transition:color .3s}
-.mail:hover{color:var(--accent)}
-.socials{margin-top:34px;display:flex;gap:34px;flex-wrap:wrap}
-.pill{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--grey);transition:.3s}
-.pill:hover{color:var(--accent)}
-@media(max-width:820px){.press{grid-template-columns:1fr}}
-footer{margin-top:clamp(80px,12vh,140px);border-top:1px solid var(--line);
-  padding:26px clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey)}
+.contact{padding-bottom:0}
+.contact .huge{font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(58px,10.5vw,140px);line-height:.95;letter-spacing:.02em;margin-top:18px}
+.contact .huge .dim{display:block;color:rgba(240,240,250,.55)}
+.contact .lede{margin-top:30px;color:#d8d8e2;line-height:1.75;font-size:17px;max-width:32em}
+.contact .actions{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.contact .topics{margin-top:56px;font-size:11px;font-weight:700;letter-spacing:.3em;
+  text-transform:uppercase;color:#9a9aa4;line-height:2.1}
+footer{margin-top:clamp(84px,12vh,140px);border-top:1px solid var(--hairline);
+  padding:28px clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#9a9aa4}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none} html{scroll-behavior:auto}
@@ -138,90 +120,94 @@ footer{margin-top:clamp(80px,12vh,140px);border-top:1px solid var(--line);
 
 <header>
   <a class="mark" href="#top" aria-label="SOONG — home">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#f4f4f2" stroke-width="4"/><g stroke="#f4f4f2" stroke-width="4" stroke-linecap="round"><line x1="22" y1="26" x2="22" y2="38"/><line x1="32" y1="20" x2="32" y2="44"/><line x1="42" y1="26" x2="42" y2="38"/></g></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="4"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><line x1="22" y1="26" x2="22" y2="38"/><line x1="32" y1="20" x2="32" y2="44"/><line x1="42" y1="26" x2="42" y2="38"/></g></svg>
     SOONG
   </a>
   <nav>
+    <a href="#vision">Vision</a>
     <a href="#research">Research</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<!-- ================= HERO ================= -->
+<!-- HERO -->
 <div class="hero" id="top">
   <div class="hero-img"><img src="christos.jpg" alt="Christos Soong standing in a shaft of light before a colossal draped figure"></div>
-  <div class="hero-grain"></div>
-  <div class="hero-copy">
-    <p class="eyebrow">Founder — SOONG</p>
-    <h1><span class="thin">Christos</span>S<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="#f4f4f2" stroke-width="6"/><g stroke="#f4f4f2" stroke-width="5" stroke-linecap="round"><line x1="22" y1="26" x2="22" y2="38"/><line x1="32" y1="20" x2="32" y2="44"/><line x1="42" y1="26" x2="42" y2="38"/></g></svg>ONG</h1>
-    <p class="vision-line">Solve intelligence. <em>Use it to solve everything else.</em></p>
-    <p class="hero-sub">Founder, SOONG. An independent lab at the boundary of mind and machine.</p>
-    <a class="go" href="#research">Research Programs</a>
-  </div>
-  <div class="hero-meta">
-    <span>Silent Speech · Embodied Intelligence</span>
-    <span>Est. 2026 — Remote</span>
-    <span class="scroll-cue">Scroll <i></i></span>
+  <div class="wrap hero-copy">
+    <p class="eyebrow">Christos Soong · Founder — SOONG</p>
+    <h1>Solve intelligence. <span class="dim">Use it to solve everything else.</span></h1>
+    <p class="hero-sub">An independent research lab at the boundary of mind and machine. Four programs. One standard.</p>
+    <div class="actions">
+      <a class="ghost" href="#research">Research Programs</a>
+      <a class="ghost" href="#vision">The Vision</a>
+    </div>
+    <div class="hero-meta">
+      <span>Silent Speech · Embodied Intelligence</span>
+      <span>Est. 2026 — Remote</span>
+      <span>Scroll</span>
+    </div>
   </div>
 </div>
 
-<!-- ================= 01 VISION ================= -->
-<section class="manifesto" id="vision">
-  <div class="sec-head rv"><span class="no">01</span><h2>The Vision</h2></div>
-  <p class="big-statement rv">Step one: <em>solve intelligence.</em><br><span class="dim">Step two: use it to solve</span> everything else.</p>
-  <div class="mani-grid">
-    <div class="rv">
-      <p>Intelligence is the master resource. Everything else is downstream. <strong>Solve it first;</strong> the rest is engineering.</p>
-      <p><strong>SOONG</strong> is an independent research lab pursuing that thesis. Four programs. One standard.</p>
+<!-- VISION -->
+<section id="vision">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">01 — The Vision</p>
+      <h2>Intelligence is the master resource</h2>
     </div>
-    <div class="cred rv">
-      <div><span>Role</span><span>Founder, SOONG</span></div>
-      <div><span>Lab</span><span>SOONG — Independent</span></div>
-      <div><span>Programs</span><span>Four Research Programs</span></div>
-      <div><span>Engagements</span><span>Select — By Inquiry</span></div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ================= 02 RESEARCH PROGRAMS ================= -->
-<section class="research" id="research">
-  <div class="sec-head rv"><span class="no">02</span><h2>Research Programs</h2></div>
-  <p class="lede rv">Four programs, one question: <em>how does mind meet machine?</em></p>
-  <div class="field rv"><span class="no">01</span><h3>Silent Speech Interface</h3>
-    <div><p>Decoding subvocalized speech from facial and laryngeal sEMG signals — a neural interface, without the surgery.</p><p class="status">Research Program</p></div></div>
-  <div class="field rv"><span class="no">02</span><h3>Embodied World Models</h3>
-    <div><p>Vision-language-action models trained in physics simulation. Intelligence that acts in the physical world.</p><p class="status">Research Program</p></div></div>
-  <div class="field rv"><span class="no">03</span><h3>Protein Structure &amp; Aging Biomarkers</h3>
-    <div><p>Structure prediction and genomic interpretation, toward measuring — and slowing — biological aging.</p><p class="status">Research Program</p></div></div>
-  <div class="field rv"><span class="no">04</span><h3>Neural Speech Decoding</h3>
-    <div><p>Reconstructing language from neural signals, on public EEG and cortical datasets.</p><p class="status">Research Program</p></div></div>
-</section>
-
-<!-- ================= 03 CONTACT ================= -->
-<section class="contact" id="contact">
-  <div class="sec-head rv"><span class="no">03</span><h2>Contact</h2></div>
-  <p class="huge rv">Let&rsquo;s Build<span class="outline">The Thing.</span></p>
-  <div class="press rv">
-    <div>
-      <p class="label">Press, Speaking &amp; Commissions</p>
-      <p>Interviews, keynotes, select commissions. Write directly — every message reaches the founder.</p><p style="margin-top:18px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#9a9a98;line-height:2">Intelligence Interfaces · Human-Machine Symbiosis · Embodied Intelligence</p>
-    </div>
-    <div>
-      <p class="label">Direct Line</p>
-      <a class="mail" href="mailto:christos@soong.us.ci">christos@soong.us.ci</a>
-      <div class="socials">
-        <a class="pill" href="https://x.com/SoongYeee">X — @SoongYeee</a>
-        <a class="pill" href="https://github.com/fsong5611-art">GitHub</a>
+    <p class="statement rv">Step one: solve intelligence. <span class="dim">Step two: use it to solve everything else.</span></p>
+    <div class="vision-grid">
+      <div class="rv">
+        <p>Everything else is downstream. <strong>Solve it first;</strong> the rest is engineering.</p>
+        <p><strong>SOONG</strong> is an independent research lab pursuing that thesis — silent speech, embodied models, protein structure, neural decoding.</p>
+      </div>
+      <div class="cred rv">
+        <div><span>Role</span><span>Founder, SOONG</span></div>
+        <div><span>Lab</span><span>SOONG — Independent</span></div>
+        <div><span>Programs</span><span>Four Research Programs</span></div>
+        <div><span>Engagements</span><span>Select — By Inquiry</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <span>© 2026 Christos Soong</span>
-  <span>Solve Intelligence</span>
-</footer>
+<!-- RESEARCH -->
+<section id="research" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">02 — Research Programs</p>
+      <h2>How does mind meet machine?</h2>
+    </div>
+    <div class="field rv"><span class="no">01</span><h3>Silent Speech Interface</h3>
+      <div><p>Decoding subvocalized speech from facial and laryngeal sEMG signals — a neural interface, without the surgery.</p><p class="status">Research Program</p></div></div>
+    <div class="field rv"><span class="no">02</span><h3>Embodied World Models</h3>
+      <div><p>Vision-language-action models trained in physics simulation. Intelligence that acts in the physical world.</p><p class="status">Research Program</p></div></div>
+    <div class="field rv"><span class="no">03</span><h3>Protein Structure &amp; Aging Biomarkers</h3>
+      <div><p>Structure prediction and genomic interpretation, toward measuring — and slowing — biological aging.</p><p class="status">Research Program</p></div></div>
+    <div class="field rv"><span class="no">04</span><h3>Neural Speech Decoding</h3>
+      <div><p>Reconstructing language from neural signals, on public EEG and cortical datasets.</p><p class="status">Research Program</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">03 — Contact</p>
+    <p class="huge rv">Let&rsquo;s Build<span class="dim">The Thing.</span></p>
+    <p class="lede rv">Interviews, keynotes, select commissions. Write directly — every message reaches the founder.</p>
+    <div class="actions rv">
+      <a class="ghost" href="mailto:christos@soong.us.ci">christos@soong.us.ci</a>
+      <a class="ghost" href="https://x.com/SoongYeee">X — @SoongYeee</a>
+      <a class="ghost" href="https://github.com/fsong5611-art">GitHub</a>
+    </div>
+    <p class="topics rv">Intelligence Interfaces · Human-Machine Symbiosis · Embodied Intelligence</p>
+  </div>
+  <footer>
+    <span>© 2026 Christos Soong</span>
+    <span>Solve Intelligence</span>
+  </footer>
+</section>
 
 <script>
 (function(){
@@ -233,15 +219,6 @@ footer{margin-top:clamp(80px,12vh,140px);border-top:1px solid var(--line);
     es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
   },{threshold:.12});
   els.forEach(function(e){io.observe(e)});
-  var img=document.querySelector('.hero-img img'),ticking=false;
-  addEventListener('scroll',function(){
-    if(ticking)return;ticking=true;
-    requestAnimationFrame(function(){
-      var y=scrollY;
-      if(y<innerHeight)img.style.transform='translateY('+(y*.14)+'px)';
-      ticking=false;
-    });
-  },{passive:true});
 })();
 </script>
 </body>
